@@ -1,0 +1,32 @@
+.parallax-text-section {
+  height: 60vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  background: #000;
+}
+
+.parallax-text {
+  font-size: clamp(3rem, 10vw, 8rem);
+  font-weight: 900;
+  white-space: nowrap;
+  opacity: 0.1;
+  letter-spacing: 0.1em;
+}
+
+.parallax-text-1 {
+  color: #e6f0f1;
+}
+
+.parallax-text-2 {
+  color: #e6f0f1;
+  margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+  .parallax-text {
+    font-size: 2rem;
+  }
+}

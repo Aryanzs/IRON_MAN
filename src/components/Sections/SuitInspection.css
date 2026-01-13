@@ -1,0 +1,155 @@
+.suit-inspection-section {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: #000;
+  position: relative;
+  /* 🔧 CRITICAL: Ensure proper z-index layering */
+  z-index: 1;
+}
+
+.suit-container {
+  position: relative;
+  height: 80vh;
+  aspect-ratio: 0.8;
+  border: 1px solid rgba(0, 255, 255, 0.1);
+  /* 🔧 ADD: Prevent overflow */
+  overflow: hidden;
+}
+
+.suit-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.3));
+  /* 🔧 ADD: GPU acceleration */
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+.scanner-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 2px;
+  background: cyan;
+  box-shadow: 0 0 15px cyan, 0 0 30px cyan;
+  z-index: 10;
+}
+
+.hotspot {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hotspot-dot {
+  width: 10px;
+  height: 10px;
+  background: cyan;
+  border-radius: 50%;
+  box-shadow: 0 0 10px cyan, 0 0 20px cyan;
+  margin-right: 1rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { 
+    transform: scale(1); 
+    opacity: 1; 
+  }
+  50% { 
+    transform: scale(1.2); 
+    opacity: 0.8; 
+  }
+}
+
+.hotspot-label {
+  background: rgba(0, 0, 0, 0.9);
+  border: 1px solid cyan;
+  padding: 0.5rem 1rem;
+  color: cyan;
+  font-family: 'Rajdhani', sans-serif;
+  min-width: 150px;
+  backdrop-filter: blur(10px);
+}
+
+.hotspot-label h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.hotspot-label p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #fff;
+  opacity: 0.8;
+}
+
+.hotspot-connector {
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  width: 50px;
+  height: 1px;
+  background: cyan;
+  z-index: -1;
+  opacity: 0.5;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 10;
+}
+
+.tech-text {
+  color: #00d9ff;
+  font-size: 0.875rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-weight: 600;
+  animation: fadeInOut 2s ease-in-out infinite;
+}
+
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .suit-container {
+    height: 70vh;
+    width: 90vw;
+  }
+
+  .hotspot-label {
+    min-width: 120px;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .hotspot-label h4 {
+    font-size: 0.875rem;
+  }
+
+  .hotspot-label p {
+    font-size: 0.75rem;
+  }
+
+  .hotspot-dot {
+    width: 8px;
+    height: 8px;
+  }
+}
